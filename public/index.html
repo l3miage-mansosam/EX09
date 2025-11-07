@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>EX09 - Temps réel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>EX09 - Liste partagée</h1>
+
+    <section id="auth">
+      <h2>Authentification</h2>
+      <div class="row">
+        <input id="username" placeholder="pseudo (3-20, alphanum + _)" />
+        <input id="password" type="password" placeholder="mot de passe (>=6)" />
+      </div>
+      <div class="row">
+        <button id="registerBtn">Créer un compte</button>
+        <button id="loginBtn">Se connecter</button>
+        <button id="logoutBtn" style="display:none">Se déconnecter</button>
+      </div>
+      <div id="authStatus"></div>
+    </section>
+
+    <section id="ws" style="display:none">
+      <h2>Liste d’items</h2>
+      <div class="row">
+        <input id="newItem" placeholder="nouvel item..." maxlength="200" />
+        <button id="addBtn">Ajouter</button>
+      </div>
+      <ul id="items"></ul>
+    </section>
+
+    <section>
+      <h2>Utilisateurs connectés</h2>
+      <div id="users"></div>
+    </section>
+
+    <section>
+      <h2>Monitoring</h2>
+      <div id="metrics">
+        <span>Connexions actives: <b id="mCurrent">-</b></span>
+        <span>Total connexions: <b id="mTotal">-</b></span>
+        <span>Messages traités: <b id="mMsgs">-</b></span>
+        <span>Latence estimée: <b id="mRtt">-</b> ms</span>
+        <span>État: <b id="mState">-</b></span>
+      </div>
+      <details>
+        <summary>Logs de synchronisation (derniers)</summary>
+        <ul id="logs"></ul>
+      </details>
+    </section>
+  </div>
+
+  <script src="/client.js"></script>
+</body>
+</html>
